@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Win - Landing Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Page Section -->
+    <section id="landing-section" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h1 class="title">Welcome to Review & Win!</h1>
+                <p class="subtitle">Share your thoughts and get a chance to spin the wheel</p>
+                <div class="feature-cards">
+                    <div class="card">
+                        <div class="card-icon">📝</div>
+                        <h3>Leave a Review</h3>
+                        <p>Share your honest feedback with us</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎡</div>
+                        <h3>Spin the Wheel</h3>
+                        <p>Try your luck on our roulette</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎉</div>
+                        <h3>Win or Lose</h3>
+                        <p>See what fortune has in store</p>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="showReviewForm()">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Form Section -->
+    <section id="review-section" class="section">
+        <div class="container">
+            <div class="review-form-wrapper">
+                <h2 class="section-title">Share Your Review</h2>
+                <p class="section-subtitle">Tell us about your experience</p>
+                
+                <form id="review-form" onsubmit="submitReview(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review">Your Review</label>
+                        <textarea 
+                            id="review" 
+                            name="review" 
+                            rows="6"
+                            placeholder="Share your thoughts with us..."
+                            required
+                            minlength="10"
+                        ></textarea>
+                        <span class="char-count">Minimum 10 characters</span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="showLanding()">
+                            Back
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Submit & Spin
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roulette Section -->
+    <section id="roulette-section" class="section">
+        <div class="container">
+            <div class="roulette-wrapper">
+                <h2 class="section-title">Spin the Wheel!</h2>
+                <p class="section-subtitle">Good luck, <span id="user-name">Friend</span>!</p>
+                
+                <div class="roulette-container">
+                    <div class="roulette-wheel" id="roulette-wheel">
+                        <div class="wheel-segment win">WIN</div>
+                        <div class="wheel-segment lose">LOSE</div>
+                        <div class="wheel-segment win">WIN</div>
+                        <div class="wheel-segment lose">LOSE</div>
+                        <div class="wheel-segment win">WIN</div>
+                        <div class="wheel-segment lose">LOSE</div>
+                        <div class="wheel-segment win">WIN</div>
+                        <div class="wheel-segment lose">LOSE</div>
+                    </div>
+                    <div class="wheel-pointer"></div>
+                </div>
+                
+                <button 
+                    id="spin-button" 
+                    class="spin-button" 
+                    onclick="spinWheel()"
+                >
+                    Spin the Wheel
+                </button>
+                
+                <!-- Result Display -->
+                <div id="result-display" class="result-display hidden">
+                    <div class="result-content">
+                        <div id="result-icon" class="result-icon"></div>
+                        <h3 id="result-text" class="result-text"></h3>
+                        <p id="result-message" class="result-message"></p>
+                        <button class="btn-primary" onclick="resetGame()">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
